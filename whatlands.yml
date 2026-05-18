@@ -1,0 +1,68 @@
+name: WhatLands Tracker
+description: Tracks playback behavior and surfaces what content actually "lands" for you
+version: 0.1.0
+url: https://github.com/whatlands/whatlands-plugin
+exec:
+  - python3
+  - "{pluginDir}/server/server.py"
+interface: raw
+ui:
+  javascript:
+    - src/api.js
+    - src/tracker.js
+    - src/main.js
+    - src/dashboard.js
+  css:
+    - src/styles.css
+  csp:
+    connect-src:
+      - "http://localhost:8747"
+      - "http://127.0.0.1:8747"
+      - "http://192.168.8.40:8747"
+      - "http://*:*"
+settings:
+  auto_context_hour:
+    displayName: Auto-Context Solo/Couple Threshold Hour
+    description: Hour (0-23) after which context auto-switches to "couple". Default 17 = 5 PM.
+    type: NUMBER
+  auto_context_timezone:
+    displayName: Auto-Context Timezone
+    description: IANA timezone for auto-context. Default America/Toronto.
+    type: STRING
+  land_threshold:
+    displayName: Land Threshold %
+    description: Completion percentage to classify as "landed". Default 80.
+    type: NUMBER
+  skip_threshold:
+    displayName: Skip Threshold %
+    description: Completion percentage below which may be "skipped". Default 20.
+    type: NUMBER
+  skip_max_seconds:
+    displayName: Skip Max Seconds
+    description: Max watch time in seconds for a skip classification. Default 60.
+    type: NUMBER
+  min_watches_for_stats:
+    displayName: Minimum Watches for Stats
+    description: Minimum sessions before a studio/performer/tag appears in correlation stats. Default 3.
+    type: NUMBER
+  stash_graphql_url:
+    displayName: Stash GraphQL URL
+    description: URL to Stash's GraphQL endpoint. Default http://192.168.8.40:9999/graphql
+    type: STRING
+  stash_api_key:
+    displayName: Stash API Key
+    description: API key if Stash requires authentication. Leave empty if not needed.
+    type: STRING
+  server_port:
+    displayName: Backend Server Port
+    description: Port for the Python backend HTTP server. Default 8747.
+    type: NUMBER
+tasks:
+  - name: Start WhatLands Server
+    description: Start the WhatLands backend tracking server
+    defaultArgs:
+      mode: start_server
+  - name: Stop WhatLands Server
+    description: Stop the WhatLands backend server
+    defaultArgs:
+      mode: stop_server
