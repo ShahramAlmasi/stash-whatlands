@@ -17,8 +17,6 @@ SETTINGS_PATH = os.path.join(DATA_DIR, "settings.json")
 DB_PATH = os.path.join(DATA_DIR, "whatlands.db")
 
 DEFAULT_SETTINGS = {
-    "auto_context_hour": 17,
-    "auto_context_timezone": "America/Toronto",
     "land_threshold": 80,
     "skip_threshold": 20,
     "skip_max_seconds": 60,

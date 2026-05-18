@@ -66,7 +66,7 @@
           type: "button",
           className: "whatlands-context-option" + (override === value ? " active" : ""),
           onClick: function () { choose(value); },
-          title: value === "auto" ? "Auto: before 17:00 Toronto = solo, after = couple" : "Set context to " + label
+          title: value === "auto" ? "Auto: defaults to solo" : "Set context to " + label
         }, label);
       }
 

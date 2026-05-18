@@ -1,7 +1,7 @@
 name: WhatLands Tracker
 description: Tracks playback behavior and surfaces what content actually "lands" for you
 version: 0.1.0
-url: https://github.com/whatlands/whatlands-plugin
+url: https://github.com/ShahramAlmasi/stash-whatlands
 exec:
   - python3
   - "{pluginDir}/server/server.py"
@@ -21,14 +21,6 @@ ui:
       - "http://192.168.8.40:8747"
       - "http://*:*"
 settings:
-  auto_context_hour:
-    displayName: Auto-Context Solo/Couple Threshold Hour
-    description: Hour (0-23) after which context auto-switches to "couple". Default 17 = 5 PM.
-    type: NUMBER
-  auto_context_timezone:
-    displayName: Auto-Context Timezone
-    description: IANA timezone for auto-context. Default America/Toronto.
-    type: STRING
   land_threshold:
     displayName: Land Threshold %
     description: Completion percentage to classify as "landed". Default 80.

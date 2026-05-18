@@ -5,7 +5,7 @@ Track what actually lands in your StashApp library. This plugin silently records
 ## What it does
 
 - **Playback tracking**: Hooks the video player to record watch time, completion percentage, and seek behavior for every scene you watch
-- **Context tagging**: Toggle between Solo / Couple / Auto on any scene page. Auto infers from time of day (before 5 PM = solo, after = couple in Toronto timezone by default)
+- **Context tagging**: Toggle between Solo / Couple / Auto on any scene page. **Auto defaults to solo** — you only flip it to Couple when actually watching with your wife
 - **Result classification**: 
   - **Landed**: ≥ 80% watched
   - **Skipped**: < 20% watched and < 60 seconds
@@ -21,7 +21,7 @@ Track what actually lands in your StashApp library. This plugin silently records
    ```
    Or clone directly:
    ```
-   git clone https://github.com/whatlands/whatlands-plugin /path/to/stash/plugins/WhatLandsTracker
+   git clone https://github.com/ShahramAlmasi/stash-whatlands /path/to/stash/plugins/WhatLandsTracker
    ```
 
 2. Restart Stash or reload plugins via **Settings → Plugins**
@@ -30,7 +30,6 @@ Track what actually lands in your StashApp library. This plugin silently records
    - `stash_graphql_url` — your Stash GraphQL endpoint (default: `http://192.168.8.40:9999/graphql`)
    - `stash_api_key` — only if your Stash requires auth
    - `server_port` — backend port (default 8747)
-   - `auto_context_hour` — when "Auto" switches from solo to couple (default 17)
 
 4. Start the backend server via **Tasks → WhatLands → Start WhatLands Server**
 
